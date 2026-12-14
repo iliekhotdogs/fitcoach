@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")"
+[ -d node_modules ] || npm ci
+npm run typecheck && npm run lint && npm test -- --ci
